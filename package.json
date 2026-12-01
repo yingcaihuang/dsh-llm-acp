@@ -1,6 +1,6 @@
 {
   "name": "dsh-llm-acp",
-  "version": "0.2.9",
+  "version": "0.3.0",
   "description": "Expose local ACP CLI agents (kiro-cli, codebuddy, …) as DeepSeek Harness LLM provider routes, with a usage console and one-click CLI setup",
   "license": "MIT",
   "type": "module",
@@ -43,7 +43,7 @@
     "url": "git+https://github.com/yingcaihuang/dsh-llm-acp.git"
   },
   "scripts": {
-    "test": "node test/discover.mjs && node test/quota-probe.mjs && node test/dashboard-async.mjs && node test/errors-port.mjs && node test/backoff-port.mjs && node test/models-cache-port.mjs && node test/credits-port.mjs && node test/effort-port.mjs && node test/askuser-port.mjs && node test/usage-metrics.mjs && node test/version-sync.mjs && node test/retry-delay.mjs && node test/latest-check.mjs && node test/version-state.mjs && node test/i18n.mjs && node test/rank.mjs"
+    "test": "node test/discover.mjs && node test/quota-probe.mjs && node test/dashboard-async.mjs && node test/errors-port.mjs && node test/backoff-port.mjs && node test/models-cache-port.mjs && node test/credits-port.mjs && node test/effort-port.mjs && node test/askuser-port.mjs && node test/usage-metrics.mjs && node test/version-sync.mjs && node test/retry-delay.mjs && node test/latest-check.mjs && node test/version-state.mjs && node test/i18n.mjs && node test/rank.mjs && node test/picker.mjs"
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "1.4.0",
@@ -67,14 +67,15 @@
       "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-sidebar-right"
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-model-selection"
       ]
     }
   },
   "releaseNotes": [
-    "洞察页新增「模型性价比排行」：服务端每 5 分钟采集各渠道模型列表，按免费 → 低 → 中 → 高倍率排名，默认按渠道分组，可切全部混排、只看免费",
-    "排行附近 7 天的成功率、耗时和限流次数，成功率低的模型会标警示并排到同档后面",
-    "记录 7 天内的新增、下架、倍率变化和新出现的免费模型；「立即重新采集」可马上刷新",
-    "采集间隔可用 rankIntervalMs 配置（0 = 只手动采集）；模型描述里只写 x0.29 这种倍率也能识别"
+    "输入框的模型选择器换成「左侧渠道栏 + 右侧模型列表」：所有渠道各有一个彩色头像，点一下只看这个渠道，ACP 渠道带角标；默认打开，控制台「入口」一行可关，关掉立即恢复 DSH 自带的",
+    "每行显示倍率（0.5× / 免费）、角标和描述里的上下文长度；支持收藏（星标或 ⌘D）和左栏「收藏」入口",
+    "搜索框可输入「渠道/模型 ID」：ACP 渠道目录里没有时可「添加并使用」，立即生效，在「管理模型」里可移除",
+    "推理强度、团队模式开关在面板底部；窄窗口下渠道栏自动改成横排"
   ]
 }
