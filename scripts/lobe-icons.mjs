@@ -12,7 +12,7 @@ import { join } from 'node:path'
 
 const SET = ['claude', 'anthropic', 'openai', 'gemini', 'deepseek', 'qwen', 'zhipu', 'kimi', 'minimax', 'grok', 'hunyuan', 'doubao',
   'kiro', 'codebuddy', 'qoder', 'openrouter', 'mistral', 'meta', 'wenxin', 'spark', 'stepfun', 'yi', 'baichuan', 'cohere',
-  'perplexity', 'ollama', 'huggingface', 'cursor', 'githubcopilot', 'trae', 'windsurf', 'cline', 'aws', 'bedrock']
+  'perplexity', 'ollama', 'huggingface', 'cursor', 'githubcopilot', 'trae', 'windsurf', 'cline', 'aws', 'bedrock', 'antigravity']
 
 const pkg = process.argv[2]
 if (!pkg) { console.error('usage: node scripts/lobe-icons.mjs <path/to/@lobehub/icons-static-svg package>'); process.exit(2) }

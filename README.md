@@ -8,7 +8,7 @@
 - 顶部「配置 CLI」标签扫描本机已安装的 CLI，检测握手后一键添加或编辑，不用手写 YAML
 - 复用 CLI 进程和它自己的原生会话，省掉每轮冷启动
 
-**前提**：本机至少要装一个 ACP CLI（`kiro-cli acp`、`codebuddy --acp`、`opencode acp`、`pi-acp`、`@agentclientprotocol/claude-agent-acp`……），插件自己不提供模型。它不替代 DSH 自己的 Agent / Team 机制，也不给 CLI 增加宿主的工具。
+**前提**：本机至少要装一个 ACP CLI（`kiro-cli acp`、`codebuddy --acp`、`opencode acp`、`pi-acp`、`agy acp`（Google Antigravity）、`@agentclientprotocol/claude-agent-acp`……），插件自己不提供模型。它不替代 DSH 自己的 Agent / Team 机制，也不给 CLI 增加宿主的工具。
 
 ## 界面：模型选择 · 控制台 · 洞察页 · /acp 命令
 
@@ -166,7 +166,7 @@ KPI 下方是**估算条**：CLI 没回报 token 的轮次按「字符数 ÷ 4�
 
 ## 上架到 DSH 插件市场（维护者）
 
-本插件的市场索引在 [docs/market-index.json](docs/market-index.json)，已经用 DSH 自带的 `parseMarketIndex` 验证过（format 1）。索引里的安装来源是 npm registry：`dsh-llm-acp@0.3.1`，所以用户装好后会收到「更新可用」提示，点更新就是 `pnpm add dsh-llm-acp@新版本`，不需要 Git 凭据。
+本插件的市场索引在 [docs/market-index.json](docs/market-index.json)，已经用 DSH 自带的 `parseMarketIndex` 验证过（format 1）。索引里的安装来源是 npm registry：`dsh-llm-acp@0.3.2`，所以用户装好后会收到「更新可用」提示，点更新就是 `pnpm add dsh-llm-acp@新版本`，不需要 Git 凭据。
 
 发布步骤：
 
@@ -185,7 +185,7 @@ KPI 下方是**估算条**：CLI 没回报 token 的轮次按「字符数 ÷ 4�
 
 ## 安装（给别人用）
 
-四种方式，按对方的场景选；普通用户推荐第四种「从 DSH 插件市场安装」。**共同前提**：至少要装一个 ACP CLI（`kiro-cli acp`、`codebuddy --acp`、`opencode acp`、`pi-acp`、`@agentclientprotocol/claude-agent-acp`……），本插件自己不提供模型。
+四种方式，按对方的场景选；普通用户推荐第四种「从 DSH 插件市场安装」。**共同前提**：至少要装一个 ACP CLI（`kiro-cli acp`、`codebuddy --acp`、`opencode acp`、`pi-acp`、`agy acp`（Google Antigravity）、`@agentclientprotocol/claude-agent-acp`……），本插件自己不提供模型。
 
 ### 一、从本地目录装（最快，适合自己两台机器之间搬）
 

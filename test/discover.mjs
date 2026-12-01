@@ -8,6 +8,7 @@ import {
   RECIPES, addProvider, duplicateOf, freeId, interpreterOf, isExec, npmShimTarget, probe, recommendModelVia, removeProvider, sanitizeSpec, scan, suggestSpec, win32Launch,
 } from '../lib/discover.js'
 import { cliNameOf, launchPrefix } from '../lib/config.js'
+import { catalogOf } from '../lib/acp-session.js'
 
 const tests = []
 const t = (name, fn) => tests.push([name, fn])
@@ -274,6 +275,35 @@ t('addProvider / removeProvider keep other providers and validate', () => {
   assert.deepEqual(Object.keys(removeProvider(next, 'kiro').providers), ['qoder'])
   assert.throws(() => removeProvider(cur, 'zzz'), /不在配置里/)
   assert.deepEqual(addProvider(undefined, 'k', { command: '/a/k' }).providers, { k: { command: '/a/k' } })
+})
+
+t('catalogOf: modelVia configOption keeps only selectable ids; disagreeing lists fall back to the option (agy)', () => {
+  const agy = {
+    models: { availableModels: ['high', 'xhigh', 'medium', 'low'].map((x) => ({ modelId: `gemini-4-hydrogen-${x}`, name: `Gemini 4 Hydrogen (${x})` })), currentModelId: 'gemini-4-hydrogen-high' },
+    configOptions: [
+      { id: 'model', category: 'model', type: 'select', currentValue: 'gemini-4-hydrogen', options: [{ value: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen' }] },
+      { id: 'thought_level', category: 'thought_level', type: 'select', currentValue: 'high', options: [{ value: 'low', name: 'Low' }, { value: 'high', name: 'High' }] },
+    ],
+  }
+  const c = catalogOf(agy, 'configOption')
+  assert.equal(c.source, 'configOption')
+  assert.deepEqual(c.models.map((m) => m.id), ['gemini-4-hydrogen'])
+  // modelVia args: the legacy list is still the catalog (unchanged behaviour).
+  assert.deepEqual(catalogOf(agy, 'args').models.map((m) => m.id), agy.models.availableModels.map((m) => m.modelId))
+  // Lists that agree (Kiro, Qoder): the `models` list wins, as before.
+  const kiro = {
+    models: { availableModels: [{ modelId: 'auto', name: 'Auto' }, { modelId: 'glm-5', name: 'glm-5' }] },
+    configOptions: [{ id: 'model', category: 'model', type: 'select', currentValue: 'auto', options: [{ value: 'auto' }, { value: 'glm-5' }, { value: 'extra' }] }],
+  }
+  const k = catalogOf(kiro, 'configOption')
+  assert.equal(k.source, 'models')
+  assert.deepEqual(k.models.map((m) => m.id), ['auto', 'glm-5'])
+  // No `models` extension (Claude Code, Codex): the option list.
+  assert.deepEqual(catalogOf({ configOptions: kiro.configOptions }, 'configOption').models.map((m) => m.id), ['auto', 'glm-5', 'extra'])
+  assert.equal(catalogOf({}, 'args').source, 'none')
+  // The agy recipe exists and selects over ACP.
+  const r = RECIPES.find((x) => x.bin === 'agy')
+  assert.ok(r && r.modelVia === 'configOption' && r.args.join(' ') === 'acp' && r.id === 'antigravity')
 })
 
 let failed = 0

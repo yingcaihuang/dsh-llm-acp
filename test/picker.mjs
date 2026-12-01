@@ -128,6 +128,8 @@ t('client: vendor logos — models by id/name, providers by tool name then famil
   assert.equal(p.mpProviderVendor('deepseek-account', 'DeepSeek'), 'deepseek')
   assert.equal(p.mpProviderVendor('openrouter', 'OpenRouter'), 'openrouter')
   assert.equal(p.mpProviderVendor('pi', 'Pi (外部 CLI · external CLI)'), null)
+  assert.equal(p.mpProviderVendor('antigravity', 'Antigravity'), 'antigravity')
+  assert.equal(mv('gemini-4-hydrogen', 'Gemini 4 Hydrogen'), 'gemini')
   for (const [k, v] of Object.entries(p.LOBE_ICONS)) assert.ok(v.svg.startsWith('<svg') && !/<title>|<script/i.test(v.svg), k)
 })
 
