@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
     const { Fragment, useCallback, useEffect, useRef, useState } = React
     // Kept equal to package.json "version" (test/version-sync.mjs). The console compares it with the
     // host half's version: a mismatch means DSH was not fully restarted after an update (or the page is cached).
-    const CLIENT_VERSION = '0.3.0'
+    const CLIENT_VERSION = '0.3.1'
     const CallRender = ({ render }) => render() ?? null
     // Error boundary for an optional piece of the console: a crash hides that piece only, never the
     // whole console. A new resetKey (the next data refresh) gives it another try.
@@ -3571,55 +3571,60 @@ section[data-menu-group][data-acp-pc] button[role="menuitemradio"][data-highligh
 .acp-mp-chev{flex:none;transition:transform .15s}.acp-mp-trig[aria-expanded="true"] .acp-mp-chev{transform:rotate(180deg)}
 .acp-mp-spin{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent;animation:acp-mp-rot .8s linear infinite;flex:none}
 @keyframes acp-mp-rot{to{transform:rotate(360deg)}}
-.acp-mp-pop{position:fixed;z-index:2147483000;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;border:1px solid var(--dsw-alias-border-l1,#eceef1);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);box-shadow:0 12px 40px rgba(0,0,0,.18);font-size:13px}
-.acp-mp-sr{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--dsw-alias-border-l1,#eceef1);color:var(--dsw-alias-label-tertiary,#9aa1ab)}
-.acp-mp-sr input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--dsw-alias-label-primary,#1f2328);font:inherit;font-size:14px}
+.acp-mp-pop{position:fixed;z-index:2147483000;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;border:1px solid var(--dsw-alias-border-l1,#eceef1);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);box-shadow:0 10px 32px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.06);font-size:13px}
+.acp-mp-sr{display:flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 14px;border-bottom:1px solid var(--dsw-alias-border-l1,#eceef1);color:var(--dsw-alias-label-tertiary,#9aa1ab)}
+.acp-mp-sr input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--dsw-alias-label-primary,#1f2328);font:inherit;font-size:13.5px}
 .acp-mp-sr input::placeholder{color:var(--dsw-alias-label-tertiary,#9aa1ab)}
 .acp-mp-body{display:flex;flex:1;min-height:0}
-.acp-mp-rail{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;overflow-y:auto;border-right:1px solid var(--dsw-alias-border-l1,#eceef1)}
-.acp-mp-rb{width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--dsw-alias-label-secondary,#6b7280);cursor:pointer;padding:0}
+.acp-mp-rail{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;overflow-y:auto;border-right:1px solid var(--dsw-alias-border-l1,#eceef1)}
+.acp-mp-rb{position:relative;width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--dsw-alias-label-secondary,#6b7280);cursor:pointer;padding:0;transition:background .12s}
 .acp-mp-rb:hover{background:var(--dsw-alias-bg-layer-2,rgba(0,0,0,.05))}
-.acp-mp-rb.on{background:color-mix(in srgb,var(--acp-pc,#6366f1) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acp-pc,#6366f1) 35%,transparent)}
-.acp-mp-av{position:relative;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;background:var(--acp-pc)}
-.acp-mp-av b{position:absolute;right:-4px;bottom:-4px;width:12px;height:12px;border-radius:4px;display:grid;place-items:center;background:var(--dsw-alias-bg-layer-1,#fff);color:var(--acp-pc);box-shadow:0 0 0 1px var(--acp-pc)}
-.acp-mp-sep{width:24px;height:1px;flex:none;background:var(--dsw-alias-border-l1,#eceef1);margin:2px 0}
-.acp-mp-list{flex:1;min-width:0;overflow-y:auto;padding:0 6px 8px}
-.acp-mp-gh{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;padding:10px 8px 4px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--dsw-alias-label-tertiary,#9aa1ab);background:var(--dsw-alias-bg-layer-1,#fff)}
-.acp-mp-gh i{width:3px;height:12px;border-radius:2px;background:var(--acp-pc)}
-.acp-mp-acp{font-size:9.5px;font-weight:700;letter-spacing:.02em;padding:0 4px;border-radius:4px;color:var(--acp-pc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acp-pc) 45%,transparent)}
+.acp-mp-rb.on{background:var(--dsw-alias-bg-layer-2,rgba(0,0,0,.07));color:var(--dsw-alias-label-primary,#1f2328)}
+.acp-mp-rb.on::before{content:"";position:absolute;left:-8px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--dsw-alias-state-business-primary,#4f46e5)}
+.acp-mp-av{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:none;color:#fff;font-size:11px;font-weight:600;line-height:1;background:var(--acp-pc,#9aa1ab)}
+.acp-mp-av.sm{width:16px;height:16px;border-radius:4px;font-size:9.5px}
+.acp-mp-sep{width:20px;height:1px;flex:none;background:var(--dsw-alias-border-l1,#eceef1);margin:4px 0}
+.acp-mp-list{flex:1;min-width:0;overflow-y:auto;padding:2px 6px 8px}
+.acp-mp-gh{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;padding:10px 10px 4px;font-size:12px;font-weight:500;color:var(--dsw-alias-label-tertiary,#9aa1ab);background:var(--dsw-alias-bg-layer-1,#fff)}
+.acp-mp-gl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acp-mp-n{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums}
+.acp-mp-acp{flex:none;font-size:10px;font-weight:500;line-height:15px;padding:0 4px;border-radius:4px;color:var(--dsw-alias-label-secondary,#6b7280);background:var(--dsw-alias-bg-layer-2,#f3f4f6)}
 .acp-mp-rw{position:relative}
-.acp-mp-row{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:5px 38px 5px 8px;border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.acp-mp-row[data-hi]{background:color-mix(in srgb,var(--acp-pc,#6366f1) 11%,transparent)}
+.acp-mp-row{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 36px 0 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.acp-mp-row[data-hi]{background:var(--dsw-alias-bg-layer-2,rgba(0,0,0,.05))}
+.acp-mp-row[aria-checked="true"] .acp-mp-nm{font-weight:600}
 .acp-mp-row:disabled{cursor:default;opacity:.6}
 .acp-mp-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acp-mp-tag{flex:none;padding:0 6px;border-radius:5px;font-size:11px;line-height:18px;color:var(--dsw-alias-label-secondary,#6b7280);background:var(--dsw-alias-bg-layer-2,#f3f4f6);font-variant-numeric:tabular-nums;white-space:nowrap}
-.acp-mp-tag.free{color:#047857;background:color-mix(in srgb,#10b981 16%,transparent)}
-.acp-mp-tag.hand{color:var(--acp-pc);background:color-mix(in srgb,var(--acp-pc,#6366f1) 12%,transparent)}
-.acp-mp-ck{margin-left:auto;flex:none;display:inline-flex;color:var(--dsw-alias-state-business-primary,#4f46e5)}
-.acp-mp-star{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-tertiary,#9aa1ab);cursor:pointer;opacity:0;padding:0}
+.acp-mp-meta{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.acp-mp-tag{flex:none;font-size:11.5px;line-height:18px;color:var(--dsw-alias-label-tertiary,#9aa1ab);font-variant-numeric:tabular-nums;white-space:nowrap}
+.acp-mp-tag.free{color:#059669}
+.acp-mp-tag.hand{padding:0 5px;border-radius:4px;font-size:10.5px;line-height:16px;color:var(--dsw-alias-label-secondary,#6b7280);background:var(--dsw-alias-bg-layer-2,#f3f4f6)}
+.acp-mp-ck{flex:none;width:16px;display:inline-flex;justify-content:center;color:var(--dsw-alias-state-business-primary,#4f46e5)}
+.acp-mp-star{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-tertiary,#9aa1ab);cursor:pointer;opacity:0;padding:0}
 .acp-mp-rw:hover .acp-mp-star,.acp-mp-rw.fav .acp-mp-star,.acp-mp-row[data-hi]+.acp-mp-star{opacity:1}
 .acp-mp-rw.fav .acp-mp-star{color:#f59e0b}
-.acp-mp-star:hover{background:var(--dsw-alias-bg-layer-2,rgba(0,0,0,.06))}
-.acp-mp-add{margin-top:6px;padding-right:8px;outline:1px dashed color-mix(in srgb,var(--acp-pc,#6366f1) 45%,transparent);outline-offset:-1px}
-.acp-mp-plus{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;flex:none;color:#fff;background:var(--acp-pc);font-weight:700;line-height:1}
+.acp-mp-star:hover{background:var(--dsw-alias-bg-layer-1,rgba(0,0,0,.06))}
+.acp-mp-add{margin-top:6px;padding-right:10px;border:1px dashed var(--dsw-alias-border-l2,#d6d9de)}
+.acp-mp-plus{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;flex:none;color:var(--dsw-alias-label-secondary,#6b7280);background:var(--dsw-alias-bg-layer-2,#f3f4f6);font-weight:600;line-height:1}
 .acp-mp-sub{margin-left:auto;min-width:0;font-size:11px;color:var(--dsw-alias-label-tertiary,#9aa1ab);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acp-mp-hint{margin:8px 4px;padding:8px 10px;border-radius:8px;font-size:12px;color:var(--dsw-alias-label-secondary,#6b7280);background:var(--dsw-alias-bg-layer-2,#f3f4f6)}
-.acp-mp-ft{border-top:1px solid var(--dsw-alias-border-l1,#eceef1);padding:6px 10px;display:flex;flex-direction:column;gap:4px}
-.acp-mp-eff{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--dsw-alias-label-secondary,#6b7280)}
-.acp-mp-eff button{border:1px solid var(--dsw-alias-border-l2,#e0e3e8);background:transparent;color:inherit;border-radius:7px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer}
-.acp-mp-eff button.on{border-color:var(--dsw-alias-state-business-primary,#4f46e5);color:var(--dsw-alias-state-business-primary,#4f46e5)}
+.acp-mp-ft{flex:none;border-top:1px solid var(--dsw-alias-border-l1,#eceef1);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.acp-mp-eff{display:flex;align-items:center;gap:10px;min-width:0;font-size:12px;color:var(--dsw-alias-label-secondary,#6b7280)}
+.acp-mp-eff>span{flex:none}
+.acp-mp-seg{display:inline-flex;gap:2px;padding:2px;min-width:0;max-width:100%;overflow-x:auto;border-radius:8px;background:var(--dsw-alias-bg-layer-2,#f3f4f6)}
+.acp-mp-seg button{flex:none;border:0;background:transparent;color:inherit;border-radius:6px;padding:3px 10px;font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}
+.acp-mp-seg button:hover:not(:disabled){color:var(--dsw-alias-label-primary,#1f2328)}
+.acp-mp-seg button.on{background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .acp-mp-msg{padding:18px 12px;color:var(--dsw-alias-label-secondary,#6b7280);font-size:12px}
 .acp-mp-err{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:12px;color:var(--dsw-alias-state-error-primary,#dc2626)}
 .acp-mp-err button{border:0;background:transparent;color:var(--dsw-alias-state-business-primary,#4f46e5);font:inherit;cursor:pointer;padding:0}
 .acp-mp-pop.narrow .acp-mp-body{flex-direction:column}
 .acp-mp-pop.narrow .acp-mp-rail{flex-direction:row;width:auto;padding:6px 8px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--dsw-alias-border-l1,#eceef1)}
 .acp-mp-pop.narrow .acp-mp-rb{width:32px;height:32px}
-.acp-mp-pop.narrow .acp-mp-sep{width:1px;height:22px;margin:0 2px}
+.acp-mp-pop.narrow .acp-mp-rb.on::before{left:9px;right:9px;top:auto;bottom:-6px;width:auto;height:3px;border-radius:3px 3px 0 0}
+.acp-mp-pop.narrow .acp-mp-sep{width:1px;height:20px;margin:0 4px}
 .acp-mp-pop.narrow .acp-mp-sub{display:none}
 .acp-mp-vi{display:inline-block;flex:none;vertical-align:middle}
-.acp-mp-av.ic{background:var(--dsw-alias-bg-layer-2,#f3f4f6);color:var(--dsw-alias-label-primary,#1f2328);box-shadow:inset 0 0 0 1px var(--dsw-alias-border-l1,#eceef1)}
-.acp-mp-rb.on .acp-mp-av.ic{background:var(--dsw-alias-bg-layer-1,#fff)}
-.acp-mp-gh .acp-mp-vi{color:var(--dsw-alias-label-secondary,#6b7280)}
 `
     const mpGridIcon = () => h('svg', { viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinejoin: 'round' },
       h('rect', { x: 4, y: 4, width: 6.5, height: 6.5, rx: 1.5 }), h('rect', { x: 13.5, y: 4, width: 6.5, height: 6.5, rx: 1.5 }),
@@ -3628,6 +3633,19 @@ section[data-menu-group][data-acp-pc] button[role="menuitemradio"][data-highligh
       h('path', { d: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z' }))
     const mpTerm = () => h('svg', { viewBox: '0 0 12 12', width: 9, height: 9, fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d: 'M3 3.5L5.5 6 3 8.5' }), h('path', { d: 'M6.5 8.5H9' }))
     const mpCheck = () => h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d: 'M5 12.5l4.5 4.5L19 7.5' }))
+
+    /** Drop a 「(外部 CLI · external CLI)」-style suffix from a provider name; the ACP tag already says it. */
+    const mpCleanLabel = (name) => {
+      const raw = String(name ?? '')
+      const s = raw.replace(/\s*[（(][^()（）]*(?:CLI|外部)[^()（）]*[)）]\s*$/i, '').trim()
+      return s || raw
+    }
+    const mpInitial = (g) => (String(g?.label ?? g?.id ?? '')[0] ?? '?').toUpperCase()
+    /** One leading mark for every row: the model's vendor logo, else the channel's, else the channel initial. */
+    const mpMark = (g, m, size = 16) => {
+      const v = (m ? mpModelVendor(m) : null) ?? g?.vendor
+      return v ? h(VendorIcon, { name: v, size }) : h('span', { className: 'acp-mp-av sm', style: { '--acp-pc': g?.color } }, mpInitial(g))
+    }
 
     function RailPicker({ locked, available, directory, load, select, resolveText, renderSlot }) {
       const st = React.useSyncExternalStore((f) => directory.subscribe(f), () => directory.getSnapshot())
@@ -3646,7 +3664,7 @@ section[data-menu-group][data-acp-pc] button[role="menuitemradio"][data-highligh
       const listRef = useRef(null)
       const acpMap = React.useMemo(() => new Map((acp.providers ?? []).map((p) => [p.id, p])), [acp])
       const groups = React.useMemo(() => mpOrder(st.groups).map((g) => ({
-        ...g, label: g.id === 'deepseek-account' ? zhEn('DeepSeek 账号', 'DeepSeek account') : g.name, color: pickColorOf(g.id), acp: acpMap.has(g.id), vendor: mpProviderVendor(g.id, g.name),
+        ...g, label: g.id === 'deepseek-account' ? zhEn('DeepSeek 账号', 'DeepSeek account') : mpCleanLabel(g.name ?? g.id), color: pickColorOf(g.id), acp: acpMap.has(g.id), vendor: mpProviderVendor(g.id, g.name),
       })), [st.groups, acpMap])
       const favSet = React.useMemo(() => new Set(favs), [favs])
       const cur = st.current
@@ -3781,7 +3799,7 @@ section[data-menu-group][data-acp-pc] button[role="menuitemradio"][data-highligh
       let idx = 0
       const headers = view === 'all' || view === 'fav'
       const rows = shown.map((g) => h(Fragment, { key: g.id },
-        headers ? h('div', { className: 'acp-mp-gh', style: { '--acp-pc': g.color } }, h('i'), g.vendor ? h(VendorIcon, { name: g.vendor, size: 13 }) : null, g.label, g.acp ? h('span', { className: 'acp-mp-acp' }, 'ACP') : null) : null,
+        headers ? h('div', { className: 'acp-mp-gh' }, h('span', { className: 'acp-mp-gl' }, g.label), g.acp ? h('span', { className: 'acp-mp-acp' }, 'ACP') : null, h('span', { className: 'acp-mp-n' }, g.models.length)) : null,
         ...g.models.map((m) => {
           const i = idx++
           const key = mpKey(g.id, m.id)
@@ -3795,10 +3813,10 @@ section[data-menu-group][data-acp-pc] button[role="menuitemradio"][data-highligh
               'data-hi': i === hiIdx ? '' : undefined, title: key,
               onMouseMove: i === hiIdx ? undefined : () => setHi(i), onClick: () => choose(g, m),
             },
-            (() => { const v = mpModelVendor(m) ?? g.vendor; return v ? h(VendorIcon, { name: v, size: 16 }) : h('i', { className: 'acp-mp-dot' }) })(),
+            mpMark(g, m, 16),
             label(g, m, 'option', sel),
-            ...mpTags(m, resolveText).map((t, k) => h('span', { key: `t${k}`, className: `acp-mp-tag${t.free ? ' free' : ''}` }, t.text)),
             hand ? h('span', { className: 'acp-mp-tag hand', title: '在模型选择器里手动添加的模型 ID；CLI 自己的列表里没有' }, '手动添加') : null,
+            h('span', { className: 'acp-mp-meta' }, ...mpTags(m, resolveText).map((t, k) => h('span', { key: `t${k}`, className: `acp-mp-tag${t.free ? ' free' : ''}` }, t.text))),
             h('span', { className: 'acp-mp-ck' }, pend ? h('span', { className: 'acp-mp-spin' }) : sel ? mpCheck() : null)),
             h('button', {
               type: 'button', className: 'acp-mp-star', tabIndex: -1, 'aria-pressed': fav,
@@ -3849,16 +3867,15 @@ section[data-menu-group][data-acp-pc] button[role="menuitemradio"][data-highligh
           ...groups.map((g) => h('button', {
             key: g.id, type: 'button', role: 'tab', 'aria-selected': view === g.id, className: `acp-mp-rb${view === g.id ? ' on' : ''}`,
             style: { '--acp-pc': g.color }, title: `${g.acp ? 'ACP · ' : ''}${g.label} · ${g.models.length}`, onClick: () => { setRail(g.id); setHi(0) },
-          }, g.vendor
-            ? h('span', { className: 'acp-mp-av ic' }, h(VendorIcon, { name: g.vendor, size: 20 }), g.acp ? h('b', null, mpTerm()) : null)
-            : h('span', { className: 'acp-mp-av' }, (String(g.label ?? g.id)[0] ?? '?').toUpperCase(), g.acp ? h('b', null, mpTerm()) : null)))),
+          }, g.vendor ? h(VendorIcon, { name: g.vendor, size: 20 }) : h('span', { className: 'acp-mp-av' }, mpInitial(g))))),
         h('div', { ref: listRef, className: 'acp-mp-list', role: 'menu' },
           ...rows,
           typedUI,
           !flat.length && !typedUI ? h('div', { className: 'acp-mp-msg', role: 'status' }, emptyText) : null)),
       effortChoices.length || options ? h('div', { className: 'acp-mp-ft' },
         effortChoices.length ? h('div', { className: 'acp-mp-eff' }, h('span', null, '推理强度'),
-          ...effortChoices.map((x) => h('button', { key: x.id ?? '_', type: 'button', className: effEff === x.id ? 'on' : '', disabled: busy, onClick: () => chooseEffort(x.id) }, x.name))) : null,
+          h('div', { className: 'acp-mp-seg', role: 'radiogroup', 'aria-label': '推理强度' },
+            ...effortChoices.map((x) => h('button', { key: x.id ?? '_', type: 'button', role: 'radio', 'aria-checked': effEff === x.id, className: effEff === x.id ? 'on' : '', disabled: busy, onClick: () => chooseEffort(x.id) }, x.name)))) : null,
         options) : null) : null
 
       const curRate = curModel ? mpSplitRate(curModel.name).rate : undefined
@@ -3871,7 +3888,7 @@ section[data-menu-group][data-acp-pc] button[role="menuitemradio"][data-highligh
           onClick: () => (open ? close() : show()),
           onKeyDown: (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); close() } },
         },
-        curGroup && curModel ? (() => { const v = mpModelVendor(curModel) ?? curGroup.vendor; return v ? h(VendorIcon, { name: v, size: 14 }) : h('i', { className: 'acp-mp-dot' }) })() : null,
+        curGroup && curModel ? mpMark(curGroup, curModel, 14) : null,
         h('span', { className: 'acp-mp-tl' }, curModel ? label(curGroup, curModel, 'trigger', true) : trigText),
         effortLabel ? h('span', { className: 'acp-mp-te' }, effortLabel) : null,
         busy ? h('span', { className: 'acp-mp-spin' })
@@ -3959,7 +3976,7 @@ section[data-menu-group][data-acp-pc] button[role="menuitemradio"][data-highligh
       VersionBadge, initVer, verStore, saveVer, quietFor, VER_KEY, LS_KEY,
       langStore, tr, trText, zhEn, EN, ENT,
       RailPicker, mpSplitRate, mpTags, mpParseTyped, mpOrder, favStore, toggleFav, FAV_KEY,
-      LOBE_ICONS, mpModelVendor, mpProviderVendor, VendorIcon,
+      LOBE_ICONS, mpModelVendor, mpProviderVendor, VendorIcon, mpCleanLabel,
       apply(ctx) {
         CTX = ctx
         ctx.effect(() => () => { if (CTX === ctx) CTX = null }, 'llm-acp: context handle')

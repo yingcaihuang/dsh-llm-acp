@@ -44,7 +44,7 @@
 
 输入框的模型按钮换成「左侧渠道栏 + 右侧模型列表」的面板，渠道多的时候不用一直往下滚：
 
-- **厂家图标**：渠道头像、组标题、每行模型前面显示厂家 logo，来自 [LobeHub Icons](https://lobehub.com/icons)（`@lobehub/icons-static-svg`，MIT 许可，logo 归各自厂家所有）。渠道按 id / 名称匹配（kiro、codebuddy、qoder、openrouter、deepseek…），模型按 id / 名称里的系列名匹配（claude、gpt、gemini、glm、qwen、kimi、minimax、grok、hunyuan…）；匹配不到的渠道保留彩色首字母，模型用所在渠道的图标或圆点。34 个图标内嵌在 `client.js` 里，不联网；要增减图标，改 [scripts/lobe-icons.mjs](scripts/lobe-icons.mjs) 里的列表，对解开的 `npm pack @lobehub/icons-static-svg` 包重新运行。
+- **厂家图标**：渠道头像、组标题、每行模型前面显示厂家 logo，来自 [LobeHub Icons](https://lobehub.com/icons)（`@lobehub/icons-static-svg`，MIT 许可，logo 归各自厂家所有）。渠道按 id / 名称匹配（kiro、codebuddy、qoder、openrouter、deepseek…），模型按 id / 名称里的系列名匹配（claude、gpt、gemini、glm、qwen、kimi、minimax、grok、hunyuan…）；匹配不到时模型用所在渠道的图标，渠道也认不出就显示渠道首字母方块；每一行前面都有图标，不再混用圆点。34 个图标内嵌在 `client.js` 里，不联网；要增减图标，改 [scripts/lobe-icons.mjs](scripts/lobe-icons.mjs) 里的列表，对解开的 `npm pack @lobehub/icons-static-svg` 包重新运行。
 - **左栏**：「全部」「收藏」，然后每个渠道一个头像（有厂家图标就用图标，否则是彩色首字母，颜色和「按渠道着色」同一套）；ACP 渠道头像右下角有终端角标，组标题带「ACP」。点头像只看这个渠道，←/→ 切换。
 - **每一行**：渠道圆点、模型名、标签（目录角标、倍率 `0.5×` / 「免费」、描述里写的上下文 `1M` / `200K`）、选中勾。ACP 模型名里的「· 0.50x」拆成标签显示。
 - **收藏**：鼠标移到行上点星标，或高亮后按 ⌘D；存在浏览器本地（`dsh-llm-acp.pickerFav.v1`），所有会话共用。
@@ -166,7 +166,7 @@ KPI 下方是**估算条**：CLI 没回报 token 的轮次按「字符数 ÷ 4�
 
 ## 上架到 DSH 插件市场（维护者）
 
-本插件的市场索引在 [docs/market-index.json](docs/market-index.json)，已经用 DSH 自带的 `parseMarketIndex` 验证过（format 1）。索引里的安装来源是 npm registry：`dsh-llm-acp@0.3.0`，所以用户装好后会收到「更新可用」提示，点更新就是 `pnpm add dsh-llm-acp@新版本`，不需要 Git 凭据。
+本插件的市场索引在 [docs/market-index.json](docs/market-index.json)，已经用 DSH 自带的 `parseMarketIndex` 验证过（format 1）。索引里的安装来源是 npm registry：`dsh-llm-acp@0.3.1`，所以用户装好后会收到「更新可用」提示，点更新就是 `pnpm add dsh-llm-acp@新版本`，不需要 Git 凭据。
 
 发布步骤：
 
