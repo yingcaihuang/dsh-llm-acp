@@ -321,6 +321,8 @@ CLI 不是每次都要配置，所以 **本机 ACP CLI** 卡片默认收起。AC
 
 > 注意：`configEditor` 会整体替换 `llm-acp` 这一行的 `config`，那一段里的 YAML 注释会在第一次通过界面保存时丢失。
 
+### Agent 包：让别人发布、你自己安装 CLI 配方
+除了内置的 14 个，还可以安装社区发布的 **agent 包**（一个只含 JSON 的 npm 包）：在「配置 CLI」卡片里的「添加 Agent 包」输入 npm 包名，确认屏上会显示将要执行的完整命令（`npm install -g --prefix <DSH_HOME>/agents --ignore-scripts …`），确认后这个 agent 就出现在「可安装的 Agent」里，带「社区 · 未审核」标记。agent 包不会被执行，也没有一键装 CLI，只给可复制的命令。作者指南见 [docs/AGENT-PACKAGES.md](docs/AGENT-PACKAGES.md)。
 ## 配置
 
 ```yaml
