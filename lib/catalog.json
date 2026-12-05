@@ -1,0 +1,393 @@
+{
+  "format": 1,
+  "agents": [
+    {
+      "bin": "kiro-cli",
+      "id": "kiro",
+      "displayName": "Kiro",
+      "args": [
+        "acp"
+      ],
+      "modelVia": "configOption",
+      "verified": true,
+      "note": "v3 引擎在 ACP 里用 model 配置项报模型；--model 只适用于 v2 引擎",
+      "description": {
+        "zh": "Kiro 的命令行智能体，ACP 模式提供多个模型",
+        "en": "Kiro command-line agent; ACP mode exposes several models"
+      },
+      "homepage": "https://kiro.dev/cli/",
+      "source": "official",
+      "reviewed": true,
+      "version": {
+        "tested": "2.37.1"
+      },
+      "install": {
+        "manual": {
+          "zh": "按 kiro.dev 官网说明安装",
+          "en": "Install following the instructions on kiro.dev"
+        }
+      },
+      "login": {
+        "zh": "先运行 kiro-cli login 登录",
+        "en": "Run kiro-cli login first"
+      }
+    },
+    {
+      "bin": "codebuddy",
+      "id": "codebuddy",
+      "displayName": "CodeBuddy",
+      "args": [
+        "--acp"
+      ],
+      "modelVia": "args",
+      "verified": true,
+      "env": {
+        "CODEBUDDY_INTERNET_ENVIRONMENT": "internal"
+      },
+      "note": "中国站（codebuddy.cn）",
+      "description": {
+        "zh": "腾讯 CodeBuddy 命令行智能体（中国站）",
+        "en": "Tencent CodeBuddy command-line agent (China site)"
+      },
+      "homepage": "https://www.codebuddy.ai/cli",
+      "source": "official",
+      "reviewed": true,
+      "version": {
+        "tested": "2.186.0"
+      },
+      "install": {
+        "manual": {
+          "zh": "按 CodeBuddy 官方安装文档安装",
+          "en": "Install following the CodeBuddy installation docs"
+        }
+      },
+      "login": {
+        "zh": "先在终端运行 codebuddy 完成登录",
+        "en": "Run codebuddy once in a terminal to sign in"
+      }
+    },
+    {
+      "bin": "codebuddy-code",
+      "id": "codebuddy-code",
+      "displayName": "CodeBuddy Code (Intl)",
+      "args": [
+        "--acp"
+      ],
+      "modelVia": "args",
+      "verified": true,
+      "env": {
+        "CODEBUDDY_INTERNET_ENVIRONMENT": "external"
+      },
+      "note": "国际站，需要单独登录一次；与 codebuddy 是同一个程序",
+      "description": {
+        "zh": "CodeBuddy 国际站版本，与 codebuddy 是同一个程序",
+        "en": "CodeBuddy international site; the same program as codebuddy"
+      },
+      "homepage": "https://www.codebuddy.ai/cli",
+      "source": "official",
+      "reviewed": true,
+      "version": {
+        "tested": "2.186.0"
+      },
+      "install": {
+        "manual": {
+          "zh": "按 CodeBuddy 官方安装文档安装",
+          "en": "Install following the CodeBuddy installation docs"
+        }
+      },
+      "login": {
+        "zh": "需要单独登录一次国际站账号",
+        "en": "Sign in to the international site separately"
+      }
+    },
+    {
+      "bin": "qodercli",
+      "id": "qoder",
+      "displayName": "Qoder",
+      "args": [
+        "--acp"
+      ],
+      "modelVia": "configOption",
+      "verified": true,
+      "note": "ACP 模型 id 是内部代号，--model 要的是显示名，所以走 ACP 切换",
+      "description": {
+        "zh": "Qoder 命令行智能体",
+        "en": "Qoder command-line agent"
+      },
+      "homepage": "https://qoder.com/cli",
+      "source": "official",
+      "reviewed": true,
+      "version": {
+        "tested": "1.1.97"
+      },
+      "install": {
+        "manual": {
+          "zh": "官网提供安装脚本，请到 qoder.com/cli 查看并自行执行",
+          "en": "The official site provides an install script; see qoder.com/cli and run it yourself"
+        }
+      },
+      "login": {
+        "zh": "先运行 qodercli 完成登录",
+        "en": "Run qodercli once to sign in"
+      }
+    },
+    {
+      "bin": "deveco",
+      "id": "deveco",
+      "displayName": "DevEco",
+      "args": [
+        "acp"
+      ],
+      "modelVia": "configOption",
+      "verified": true,
+      "note": "npm 包 @deveco/deveco-code 装出的命令叫 deveco",
+      "description": {
+        "zh": "华为 DevEco 命令行智能体",
+        "en": "Huawei DevEco command-line agent"
+      },
+      "homepage": "https://www.npmjs.com/package/@deveco/deveco-code",
+      "source": "official",
+      "reviewed": true,
+      "version": {
+        "tested": "0.1.12"
+      },
+      "install": {
+        "npm": "@deveco/deveco-code"
+      }
+    },
+    {
+      "bin": "opencode",
+      "id": "opencode",
+      "displayName": "OpenCode",
+      "args": [
+        "acp"
+      ],
+      "verified": true,
+      "description": {
+        "zh": "开源的终端编程智能体",
+        "en": "Open-source terminal coding agent"
+      },
+      "homepage": "https://opencode.ai",
+      "source": "official",
+      "reviewed": true,
+      "install": {
+        "manual": {
+          "zh": "安装方式见 opencode.ai/docs",
+          "en": "See opencode.ai/docs for installation"
+        }
+      },
+      "login": {
+        "zh": "先运行 opencode auth login 配置模型提供方",
+        "en": "Run opencode auth login to set up a model provider"
+      }
+    },
+    {
+      "bin": "cursor-agent",
+      "id": "cursor",
+      "displayName": "Cursor",
+      "args": [
+        "acp"
+      ],
+      "modelVia": "args",
+      "models": [
+        "default"
+      ],
+      "verified": true,
+      "note": "先运行 cursor-agent login；Free 账号只有 Auto 可用",
+      "description": {
+        "zh": "Cursor 命令行智能体",
+        "en": "Cursor command-line agent"
+      },
+      "homepage": "https://cursor.com/cli",
+      "source": "official",
+      "reviewed": true,
+      "version": {
+        "tested": "2026.05.28-418efe5"
+      },
+      "install": {
+        "manual": {
+          "zh": "安装方式见 cursor.com/cli",
+          "en": "See cursor.com/cli for installation"
+        }
+      },
+      "login": {
+        "zh": "先运行 cursor-agent login",
+        "en": "Run cursor-agent login first"
+      }
+    },
+    {
+      "bin": "agy",
+      "id": "antigravity",
+      "displayName": "Antigravity",
+      "args": [
+        "acp"
+      ],
+      "modelVia": "configOption",
+      "verified": true,
+      "note": "Google Antigravity CLI；先运行 agy acp --login 或 agy 登录 Google 账号；推理档位（Low/Medium/High/Extra）在选择器底部切换",
+      "description": {
+        "zh": "Google Antigravity 命令行智能体",
+        "en": "Google Antigravity command-line agent"
+      },
+      "homepage": "https://antigravity.google",
+      "source": "official",
+      "reviewed": true,
+      "version": {
+        "tested": "1.5.21"
+      },
+      "install": {
+        "manual": {
+          "zh": "安装方式见 antigravity.google",
+          "en": "See antigravity.google for installation"
+        }
+      },
+      "login": {
+        "zh": "先运行 agy 登录 Google 账号",
+        "en": "Run agy once to sign in with a Google account"
+      }
+    },
+    {
+      "bin": "pi-acp",
+      "id": "pi",
+      "displayName": "Pi",
+      "args": [],
+      "approvals": "none",
+      "verified": true,
+      "note": "从不询问权限，只能用 permission: allow",
+      "description": {
+        "zh": "Pi 编程智能体的 ACP 适配器（社区项目）",
+        "en": "ACP adapter for the Pi coding agent (community project)"
+      },
+      "homepage": "https://github.com/svkozak/pi-acp",
+      "source": "community",
+      "reviewed": true,
+      "install": {
+        "npm": "@earendil-works/pi-coding-agent pi-acp"
+      },
+      "login": {
+        "zh": "先按 Pi 的说明配置模型提供方",
+        "en": "Set up a model provider as described by Pi"
+      }
+    },
+    {
+      "bin": "mcode",
+      "id": "mcode",
+      "displayName": "MiniMax Code",
+      "args": [
+        "acp"
+      ],
+      "modelVia": "configOption",
+      "verified": false,
+      "note": "npm 包 @minimax-ai/code；工作区内写文件、跑命令不询问（permission: reject 只拦工作区外），不回报 token 用量",
+      "description": {
+        "zh": "MiniMax 命令行智能体",
+        "en": "MiniMax command-line agent"
+      },
+      "homepage": "https://www.npmjs.com/package/@minimax-ai/code",
+      "source": "official",
+      "reviewed": false,
+      "install": {
+        "npm": "@minimax-ai/code"
+      },
+      "login": {
+        "zh": "先运行 mcode 完成登录",
+        "en": "Run mcode once to sign in"
+      }
+    },
+    {
+      "bin": "kilo",
+      "id": "kilo",
+      "displayName": "Kilo",
+      "args": [
+        "acp"
+      ],
+      "modelVia": "configOption",
+      "verified": false,
+      "note": "先运行 kilo auth login；默认装在 ~/.kilo/bin",
+      "description": {
+        "zh": "Kilo 命令行智能体",
+        "en": "Kilo command-line agent"
+      },
+      "homepage": "https://kilo.ai",
+      "source": "official",
+      "reviewed": false,
+      "install": {
+        "npm": "@kilocode/cli"
+      },
+      "login": {
+        "zh": "先运行 kilo auth login",
+        "en": "Run kilo auth login first"
+      }
+    },
+    {
+      "bin": "claude-agent-acp",
+      "id": "claude",
+      "displayName": "Claude Code",
+      "args": [],
+      "modelVia": "configOption",
+      "verified": false,
+      "description": {
+        "zh": "Claude Code 的 ACP 适配器",
+        "en": "ACP adapter for Claude Code"
+      },
+      "homepage": "https://github.com/agentclientprotocol/claude-agent-acp",
+      "source": "community",
+      "reviewed": false,
+      "install": {
+        "manual": {
+          "zh": "安装方式见项目 README（提供 npm 包和独立二进制）",
+          "en": "See the project README (npm package and standalone binaries)"
+        }
+      },
+      "login": {
+        "zh": "需要已登录的 Claude Code，或设置 ANTHROPIC_API_KEY",
+        "en": "Needs a signed-in Claude Code or ANTHROPIC_API_KEY"
+      }
+    },
+    {
+      "bin": "codex-acp",
+      "id": "codex",
+      "displayName": "Codex",
+      "args": [],
+      "modelVia": "configOption",
+      "verified": false,
+      "description": {
+        "zh": "OpenAI Codex 的 ACP 适配器",
+        "en": "ACP adapter for OpenAI Codex"
+      },
+      "homepage": "https://github.com/agentclientprotocol/codex-acp",
+      "source": "community",
+      "reviewed": false,
+      "install": {
+        "npm": "@agentclientprotocol/codex-acp"
+      },
+      "login": {
+        "zh": "需要已登录的 Codex，或设置 OPENAI_API_KEY",
+        "en": "Needs a signed-in Codex or OPENAI_API_KEY"
+      }
+    },
+    {
+      "bin": "gemini",
+      "id": "gemini",
+      "displayName": "Gemini CLI",
+      "args": [
+        "--experimental-acp"
+      ],
+      "verified": false,
+      "description": {
+        "zh": "Google Gemini 命令行智能体",
+        "en": "Google Gemini command-line agent"
+      },
+      "homepage": "https://github.com/google-gemini/gemini-cli",
+      "source": "official",
+      "reviewed": false,
+      "install": {
+        "npm": "@google/gemini-cli"
+      },
+      "login": {
+        "zh": "先运行 gemini 完成登录",
+        "en": "Run gemini once to sign in"
+      }
+    }
+  ]
+}
