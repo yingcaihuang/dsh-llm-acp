@@ -59,7 +59,8 @@
         "manual": {
           "zh": "按 CodeBuddy 官方安装文档安装",
           "en": "Install following the CodeBuddy installation docs"
-        }
+        },
+        "npm": "@tencent-ai/codebuddy-code"
       },
       "login": {
         "zh": "先在终端运行 codebuddy 完成登录",
@@ -93,7 +94,8 @@
         "manual": {
           "zh": "按 CodeBuddy 官方安装文档安装",
           "en": "Install following the CodeBuddy installation docs"
-        }
+        },
+        "npm": "@tencent-ai/codebuddy-code"
       },
       "login": {
         "zh": "需要单独登录一次国际站账号",
@@ -124,7 +126,8 @@
         "manual": {
           "zh": "官网提供安装脚本，请到 qoder.com/cli 查看并自行执行",
           "en": "The official site provides an install script; see qoder.com/cli and run it yourself"
-        }
+        },
+        "npm": "@qoder-ai/qodercli"
       },
       "login": {
         "zh": "先运行 qodercli 完成登录",
@@ -174,7 +177,8 @@
         "manual": {
           "zh": "安装方式见 opencode.ai/docs",
           "en": "See opencode.ai/docs for installation"
-        }
+        },
+        "npm": "@opencode/cli"
       },
       "login": {
         "zh": "先运行 opencode auth login 配置模型提供方",
