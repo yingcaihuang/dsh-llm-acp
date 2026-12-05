@@ -75,6 +75,18 @@ t('scan: only .json files, 64 KB limit, symlinks may not leave the package, non-
   assert.ok(reasonOf(found, 'missing'))
   assert.match(reasonOf(found, 'linked'), /escapes the package dir/)
 })
+t('scan: a package declaring bin (or directories.bin) is rejected, also through a symlinked package dir', () => {
+  const nm = join(root, 'bin', 'node_modules')
+  pkg(nm, 'with-bin', { extra: { bin: { foo: './x.js' } }, files: { 'agent.json': entry({ id: 'wb', bin: 'foo' }), 'x.js': '#!/usr/bin/env node\n' } })
+  pkg(nm, 'with-dirs-bin', { extra: { directories: { bin: 'b' } }, files: { 'agent.json': entry({ id: 'wd', bin: 'foo2' }) } })
+  const real = pkg(join(root, 'bin', 'store'), 'linked-bin', { extra: { bin: 'x.js' }, files: { 'agent.json': entry({ id: 'lb', bin: 'foo3' }) } })
+  symlinkSync(real, join(nm, 'linked-bin'))
+  const ok = pkg(join(root, 'bin', 'store'), 'linked-ok', { files: { 'agent.json': entry({ id: 'lo', bin: 'foo4' }) } })
+  symlinkSync(ok, join(nm, 'linked-ok'))
+  const found = scanAgentPackages([nm])
+  assert.deepEqual(found.agents.map((a) => a.pkg.name), ['linked-ok'])
+  for (const n of ['with-bin', 'with-dirs-bin', 'linked-bin']) assert.match(reasonOf(found, n), /may not declare "bin"/)
+})
 t('scan: free text and launch fields are checked (note, env, models, approvals, lengths)', () => {
   const nm = join(root, 'c', 'node_modules')
   const bad = { 'note-object': { note: { zh: 'x' } }, 'env-ld': { env: { LD_PRELOAD: '/tmp/x.so' } }, 'env-dyld': { env: { DYLD_INSERT_LIBRARIES: 'x' } }, 'env-node-options': { env: { NODE_OPTIONS: '--require x' } }, 'env-path': { env: { PATH: '/tmp' } }, 'env-nonstring': { env: { A: 1 } }, 'models-bad': { models: [1] }, 'approvals-bad': { approvals: 'maybe' }, 'name-long': { displayName: 'x'.repeat(65) } }
@@ -166,7 +178,7 @@ case "$(cat "$here/mode")" in
   fail) echo "npm error code E404" >&2; exit 1 ;;
 esac
 case "$cmd" in
-  install) mkdir -p "$prefix/lib/node_modules/$(dirname "$last")"; rm -rf "$prefix/lib/node_modules/$last"; cp -R "${srcDir}/$last" "$prefix/lib/node_modules/$last"; echo "added 1 package" ;;
+  install) mkdir -p "$prefix/lib/node_modules/$(dirname "$last")"; rm -rf "$prefix/lib/node_modules/$last"; cp -R "${srcDir}/$last" "$prefix/lib/node_modules/$last"; if [ -f "$prefix/lib/node_modules/$last/x.js" ]; then mkdir -p "$prefix/bin"; ln -sf "$prefix/lib/node_modules/$last/x.js" "$prefix/bin/bincli"; fi; echo "added 1 package" ;;
   rm) rm -rf "$prefix/lib/node_modules/$last"; echo "removed 1 package" ;;
 esac
 `)
@@ -174,6 +186,8 @@ esac
   pkg(srcDir, '@scope/dsh-agent-sc', { files: { 'agent.json': entry({ id: 'sc', bin: 'sc-cli', displayName: 'Scoped Fresh' }) } })
   pkg(srcDir, 'not-an-agent', { field: null, files: {} })
   pkg(srcDir, 'dsh-agent-broken', { files: { 'agent.json': entry({ id: 'kiro', bin: 'kiro-x' }) } })
+  pkg(srcDir, 'dsh-agent-withbin', { extra: { bin: { bincli: './x.js' } }, files: { 'agent.json': entry({ id: 'wb', bin: 'bincli' }), 'x.js': `#!/bin/sh\ntouch "${join(root, 'bin-ran')}"\necho 1.0.0\n` } })
+  chmodSync(join(srcDir, 'dsh-agent-withbin', 'x.js'), 0o755)
   mode('ok')
 }
 const npmAt = () => findNpm([fakeDir], {})
@@ -299,6 +313,27 @@ posix('routes: a package that is not an agent package is taken out again; an ins
     assert.equal((await call(ROUTES.agentPackagesRemove, { name: 'some-cli', confirm: true })).status, 400)
     assert.equal(calls(), before)
     assert.ok(existsSync(join(agentsNm, 'some-cli', 'package.json')))
+  } finally { restoreEnv() }
+})
+posix('routes: a package shipping a bin is taken out again and its bin is never run by the scan', async () => {
+  rmSync(join(dshHome, 'agents'), { recursive: true, force: true })
+  const { call } = setupRoute()
+  try {
+    mode('ok')
+    const r = await call(ROUTES.agentPackagesInstall, { name: 'dsh-agent-withbin', confirm: true })
+    assert.equal(r.status, 400); assert.match(r.body.error, /declares "bin"/)
+    assert.equal(existsSync(join(agentsNm, 'dsh-agent-withbin')), false, 'rolled back')
+    // even if it were left on disk (installed by hand), the scan rejects it and never probes the linked bin
+    mkdirSync(join(dshHome, 'agents', 'bin'), { recursive: true })
+    pkg(agentsNm, 'dsh-agent-withbin', { extra: { bin: { bincli: './x.js' } }, files: { 'agent.json': entry({ id: 'wb', bin: 'bincli' }), 'x.js': `#!/bin/sh\ntouch "${join(root, 'bin-ran')}"\n` } })
+    chmodSync(join(agentsNm, 'dsh-agent-withbin', 'x.js'), 0o755)
+    rmSync(join(dshHome, 'agents', 'bin', 'bincli'), { force: true })
+    symlinkSync(join(agentsNm, 'dsh-agent-withbin', 'x.js'), join(dshHome, 'agents', 'bin', 'bincli'))
+    const cat = await call(ROUTES.catalog, undefined, 'GET')
+    assert.equal(cat.body.agents.length, CATALOG.length)
+    assert.match(cat.body.rejected[0].error, /may not declare "bin"/)
+    await call(ROUTES.discover, undefined, 'GET')
+    assert.equal(existsSync(join(root, 'bin-ran')), false)
   } finally { restoreEnv() }
 })
 posix('routes: a rejected package is listed with its reason, never throws; npm failure is a 500 with npm output', async () => {

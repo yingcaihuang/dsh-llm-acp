@@ -19,7 +19,8 @@ agent 包是一个普通的 npm 包，只带一份 JSON 数据，告诉 dsh-llm-
 
 - `dsh-llm-acp.agent`：指向包内一个 `.json` 文件的相对路径。
 - `keywords` 带上 `dsh-llm-acp-agent`，方便在 npm 上搜到。
-- 包里不要放需要执行的代码，也不要写 `postinstall`：安装时一律带 `--ignore-scripts`，脚本不会运行。
+- 包里不要放需要执行的代码，也不要写 `postinstall`：安装时一律带 `--ignore-scripts`，生命周期脚本不会运行。
+- 不要声明 `bin`（含 `directories.bin`）：只靠 `--ignore-scripts` 挡不住 npm 把 `bin` 链接到 `<DSH_HOME>/agents/bin`，而插件会在那里查找并运行 `<bin> --version`。声明了 `bin` 的包会被拒绝（出现在 rejected 列表），安装时也会被自动移除。
 
 `agent.json`（字段与内置的 `lib/catalog.json` 条目相同，扁平结构）：
 
