@@ -65,6 +65,16 @@ npm publish --access public
 
 用户在「配置 CLI」卡片的「添加 Agent 包」里输入包名即可安装；也可以手动执行 `npm install -g --prefix <DSH_HOME>/agents --ignore-scripts <包名>`（`DSH_HOME` 默认 `~/.dsh`）。装完不需要重启，重新扫描就能看到。
 
+## 怎样被用户搜到
+「配置 CLI」里的「社区市场」按需搜索 npm（以及 npmmirror），不会在启动或打开面板时自动联网；用户点「浏览市场」或「搜索」才会请求。
+- `package.json` 的 `keywords` 必须包含 `dsh-llm-acp-agent`。
+- 搜索结果里没有自定义字段，插件会逐个读取包的最新 manifest（最多 20 个候选）。包文件在 registry 上取不到，所以市场只显示 manifest 里的预览：在 `dsh-llm-acp` 字段里再加一个 `preview`，内容与 `agent.json` 相同：
+  ```json
+  "dsh-llm-acp": { "agent": "./agent.json", "preview": { "id": "aider", "bin": "aider", "...": "同 agent.json" } }
+  ```
+  没有 `preview`、预览校验不通过、声明了 `bin`、解包超过 1 MB 的包不会出现在市场里（不报错）。
+- 预览一律显示为「社区 · 未审核」。安装后仍以本地的 `agent.json` 重新校验，预览与文件不一致时以文件为准。
+- npmmirror 比 npm 晚同步几分钟，新发布的包可能暂时只在 npm 上搜得到。
 ## 安全规则（作者需要知道）
 
 - 你的包只是数据，不会被 `import` 或执行。
