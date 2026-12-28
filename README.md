@@ -166,7 +166,7 @@ KPI 下方是**估算条**：CLI 没回报 token 的轮次按「字符数 ÷ 4�
 
 ## 上架到 DSH 插件市场（维护者）
 
-本插件的市场索引在 [docs/market-index.json](docs/market-index.json)，已经用 DSH 自带的 `parseMarketIndex` 验证过（format 1）。索引里的安装来源是 npm registry：`dsh-llm-acp@0.3.5`，所以用户装好后会收到「更新可用」提示，点更新就是 `pnpm add dsh-llm-acp@新版本`，不需要 Git 凭据。
+本插件的市场索引在 [docs/market-index.json](docs/market-index.json)，已经用 DSH 自带的 `parseMarketIndex` 验证过（format 1）。索引里的安装来源是 npm registry：`dsh-llm-acp@0.3.6`，所以用户装好后会收到「更新可用」提示，点更新就是 `pnpm add dsh-llm-acp@新版本`，不需要 Git 凭据。
 
 发布步骤：
 
@@ -268,8 +268,8 @@ tgz 里**不含 `node_modules`**，`@agentclientprotocol/sdk` 和 `zod` 是插�
 ### 版本门槛
 
 - `engines.node >= 22`
-- `engines.dsh`：`>=0.2.1 <0.3.0-0 || ^0.3.0-rc.1`，DSH 0.2.x 和 0.3.x 都能装（0.3.x 从 0.3.0-rc.1 起）。写了 `engines.dsh` 后，DSH 只按它判断，不再看 DSH 包的 peer 范围。
-- peer 范围：`@deepseek-ai/cordis >=4.0.5 <4.3.0`、`@deepseek-ai/dsh-llm >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0-0 || ^0.3.0-rc.1`（在 DSH 0.2.2-rc.3 上验证过：cordis 4.1.0、dsh-llm 0.2.2-rc.3；在 DSH 0.3.0-rc.1 上核对过：cordis 4.2.0、dsh-llm 0.3.0-rc.1）。宿主版本不在范围里时，插件管理器会拦下安装/激活，整个插件不启动。**先在对方机器上跑 `npm test` 确认离线测试全绿**，它不需要任何 CLI，也不需要 token。
+- `engines.dsh`：`>=0.2.1 <0.3.0-0 || ^0.3.0-rc.1 || ^0.4.0-rc.1`，DSH 0.2.x、0.3.x 和 0.4.x 都能装（0.3.x 从 0.3.0-rc.1 起，0.4.x 从 0.4.0-rc.1 起）。写了 `engines.dsh` 后，DSH 只按它判断，不再看 DSH 包的 peer 范围。
+- peer 范围：`@deepseek-ai/cordis >=4.0.5 <4.4.0`、`@deepseek-ai/dsh-llm >=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-0 <0.3.0-0 || ^0.3.0-rc.1 || ^0.4.0-rc.1`（在 DSH 0.2.2-rc.3 上验证过：cordis 4.1.0、dsh-llm 0.2.2-rc.3；在 DSH 0.3.0-rc.1 上核对过：cordis 4.2.0、dsh-llm 0.3.0-rc.1；在 DSH 0.4.0-rc.1 上核对过：cordis 4.3.0、dsh-llm 0.4.0-rc.1）。宿主版本不在范围里时，插件管理器会拦下安装/激活，整个插件不启动。**先在对方机器上跑 `npm test` 确认离线测试全绿**，它不需要任何 CLI，也不需要 token。
 
 ### 装上了但「ACP 洞察」不见了
 
